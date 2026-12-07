@@ -1,0 +1,377 @@
+.section {
+  --section-panel: var(--surface, #14171a);
+  --section-surface: color-mix(in srgb, var(--section-panel), white 3%);
+  --section-border: var(--line, #2a3136);
+  --section-text: var(--text, #f0f2f4);
+  --section-muted: var(--muted, #a5aeb8);
+  --section-accent: var(--green, #66e6b2);
+  container-type: inline-size;
+  display: grid;
+  gap: 20px;
+  color: var(--section-text);
+}
+
+.pageHeader {
+  margin-bottom: 4px;
+}
+
+.pageHeader h1 {
+  margin: 0 0 6px;
+  font-size: clamp(29px, 4vw, 38px);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.pageHeader p,
+.panelHeading p,
+.resultCard p,
+.note p,
+.flow p,
+.toolList p,
+.production p {
+  margin: 0;
+  color: var(--section-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.panel,
+.resultCard {
+  padding: 22px;
+  background: var(--section-panel);
+  border: 1px solid var(--section-border);
+  border-radius: 14px;
+}
+
+.panelHeading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.panelHeading h2,
+.resultCard h2,
+.note h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 625;
+  line-height: 1.3;
+}
+
+.icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--section-accent);
+  background: rgb(102 230 178 / 9%);
+  border: 1px solid rgb(102 230 178 / 14%);
+  border-radius: 10px;
+}
+
+.calculatorGrid,
+.architectureGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.resultStack,
+.architectureStack {
+  display: grid;
+  gap: 12px;
+}
+
+.reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 6px 9px;
+  color: var(--section-muted);
+  background: transparent;
+  border: 1px solid var(--section-border);
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.reset:hover,
+.scenarioGroup button:hover {
+  color: var(--section-text);
+  background: var(--section-surface);
+}
+
+.scenarioGroup {
+  display: flex;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+  margin: 20px 0 17px;
+  padding: 4px;
+  border: 1px solid var(--section-border);
+  border-radius: 9px;
+}
+
+.scenarioGroup button {
+  padding: 6px 10px;
+  color: var(--section-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.scenarioGroup button[aria-pressed="true"] {
+  color: var(--section-accent);
+  background: rgb(102 230 178 / 9%);
+  border-color: rgb(102 230 178 / 18%);
+}
+
+.fieldGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px 12px;
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field label,
+.fieldError {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.field label {
+  font-weight: 550;
+}
+
+.fieldError {
+  color: #fca5a5;
+}
+
+.inputWrapper {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  padding-right: 10px;
+  background: var(--section-surface);
+  border: 1px solid var(--section-border);
+  border-radius: 8px;
+}
+
+.inputWrapper:focus-within {
+  border-color: var(--section-accent);
+}
+
+.inputWrapper:has(input[aria-invalid="true"]) {
+  border-color: #dd6c6c;
+}
+
+.inputWrapper input {
+  min-width: 0;
+  width: 100%;
+  padding: 8px 10px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+}
+
+.inputWrapper span {
+  color: var(--section-muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.resultCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.resultCard h2 {
+  margin-bottom: 6px;
+  color: var(--section-muted);
+  font-size: 13px;
+}
+
+.resultCard strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 630;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.resultCard p {
+  font-size: 12px;
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 16px 20px;
+  background: rgb(102 230 178 / 5%);
+  border: 1px solid rgb(102 230 178 / 16%);
+  border-radius: 11px;
+}
+
+.note svg {
+  flex: 0 0 auto;
+  color: var(--section-accent);
+}
+
+.note h2 {
+  font-size: 13px;
+}
+
+.note p {
+  font-size: 13px;
+}
+
+.flow,
+.toolList,
+.production {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 18px;
+}
+
+.flow li {
+  position: relative;
+  padding: 14px;
+  background: var(--section-surface);
+  border: 1px solid var(--section-border);
+  border-radius: 8px;
+}
+
+.flow svg {
+  color: var(--section-accent);
+}
+
+.flow .flowArrow {
+  position: absolute;
+  top: calc(50% - 8px);
+  right: -19px;
+  color: var(--section-muted);
+}
+
+.flow h3,
+.production h3 {
+  margin: 6px 0 4px;
+  font-size: 13px;
+  font-weight: 620;
+  line-height: 1.35;
+}
+
+.flow p,
+.toolList p,
+.production p {
+  font-size: 12px;
+}
+
+.toolList {
+  margin-top: 13px;
+}
+
+.toolList li {
+  display: grid;
+  grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--section-border);
+}
+
+.toolList li:last-child {
+  padding-bottom: 0;
+}
+
+.toolList code {
+  color: var(--section-accent);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.production {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px 24px;
+  margin-top: 13px;
+}
+
+@container (max-width: 900px) {
+  .toolList li {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+}
+
+@container (max-width: 720px) {
+  .calculatorGrid,
+  .architectureGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolList li {
+    grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flow li:nth-child(2n) .flowArrow {
+    display: none;
+  }
+}
+
+@container (max-width: 475px) {
+  .panel,
+  .resultCard {
+    padding: 15px;
+  }
+
+  .fieldGrid,
+  .flow,
+  .production,
+  .toolList li {
+    grid-template-columns: 1fr;
+  }
+
+  .toolList li {
+    gap: 3px;
+  }
+
+  .flow {
+    gap: 8px;
+  }
+
+  .flow .flowArrow {
+    display: none;
+  }
+}
